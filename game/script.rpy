@@ -59,6 +59,11 @@ init python:
         def gain_atk(self, amount):
             self.atk += amount
 
+    #======= Choices memory vars =======
+    book_is_trash = False
+    book_is_interesting = False
+    shop_searched = False
+
 
 label start:
     $ jaya = Ally(name="Jaya", stats={
@@ -119,6 +124,7 @@ label start:
     menu:
         "'Who reads this anyway?'":
             me "Who reads this trash anyway?"
+            $ book_is_trash = True
             show j shrug
             j "Dunno. People that dream about the apocalypse or something."
             j "Anyway, it's written by a scientist, so hopefully they know what they're talking about."
@@ -134,4 +140,37 @@ label start:
             j "Yeah, a scientist wrote it, so they should know what they're talking about."
             me "Man, I thought we dropped outta school years ago! More learning??"
 
+    j "Oh well. At least it won't be as ba-"
+    "{color=#02d19a}Jaya{/color} is cut off mid sentence."
+    "You both hear screams from outside."
+    show j surprised
+    j "What the hell is going on out there?"
+    me "No clue."
+    while True:
+        menu:
+            "Go outside":
+                me "Let's go and check it out."
+                j "Agreed."
+                jump go_outside
+                break
+
+            "Stay inside":
+                me "I think we should stay in here. Just to be safe."
+                show j mischievous
+                j "Aw, don't wanna go out into the scary outside world?"
+                me "I'm not tryna get killed, {color=#02d19a}Jaya{/color}."
+                j "Fair enough..."
+                jump stay_inside
+                break
+
+            "Search the shop":
+                if shop_searched:
+                    j "Dude, we just did this."
+                    continue
+                $ shop_searched = True
+                jump search_shop
+                break
     return
+
+label stay_inside:
+    

@@ -113,6 +113,12 @@
                 }
             },
             {
+                "scope": "renpy.meta.color.#04a102",
+                "settings": {
+                    "foreground": "#04a102"
+                }
+            },
+            {
                 "scope": "renpy.meta.color.#cfc",
                 "settings": {
                     "foreground": "#cfc"
@@ -125,9 +131,9 @@
                 }
             },
             {
-                "scope": "renpy.meta.color.#04a102",
+                "scope": "renpy.meta.color.#02d19a",
                 "settings": {
-                    "foreground": "#04a102"
+                    "foreground": "#02d19a"
                 }
             }
         ]
